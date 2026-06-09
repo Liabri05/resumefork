@@ -144,7 +144,7 @@ if st.button("Generate Tailored Resume", type="primary"):
                 # Extract output response string
                 customized_resume = message.content[0].text
                 
-                st.success("Optimization Complete")
+                st.success("Optimization Complete. Go to markdowntopdf.com to create pdf from markdown.")
                 st.markdown("### Your Tailored Resume")
                 st.markdown(customized_resume)
 
@@ -153,19 +153,11 @@ if st.button("Generate Tailored Resume", type="primary"):
 
                 with col1:
                     st.download_button(
-                        label="Download Markdown File",
+                        label="Download Markdown File and convert on markdowntopdf.com",
                         data=customized_resume,
                         file_name=f"Resume_{job_title.replace(' ', '_') if job_title else 'Tailored'}.md",
                         mime="text/markdown"
                     )
 
-                with col2:
-                    pdf_bytes = generate_pdf(customized_resume)
-                    st.download_button(
-                        label="Download PDF Version 📄",
-                        data=bytes(pdf_bytes),
-                        file_name=f"Resume_{job_title.replace(' ', '_') if job_title else 'Tailored'}.pdf",
-                        mime="application/pdf"
-                    )
             except Exception as e:
                     st.error(f"An infrastructure error occurred during generation: {e}")
