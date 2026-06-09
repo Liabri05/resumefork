@@ -5,7 +5,7 @@ import time
 from fpdf import FPDF
 
 #Page Config
-st.set_page_config(page_title="AI Resume Tailor", page_icon="📝", layout="centered")
+st.set_page_config(page_title="AI Resume Tailor", page_icon="💸", layout="centered")
 
 # Basic Authentication
 if "authenticated" not in st.session_state:
